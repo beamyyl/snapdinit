@@ -9,3 +9,4 @@ snapd ported to run without systemd, tested on Artix Linux with dinit.
 
 How it works, the patches, the dinit services, theme/cursor handling and known
 limitations: see [pkg/README.md](pkg/README.md).
+made with ai btw
