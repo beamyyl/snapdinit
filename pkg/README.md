@@ -33,7 +33,8 @@ Always build with `-C`: the Go build directory is not rebuilt otherwise.
 - `snapd-polkit-agent`: turnstile runs the user's dinit, dbus and everything D-Bus activated from it (terminals such as ptyxis, and the apps
   started from them) in a separate logind session of class `background`. The desktop's polkit agent only covers the graphical session, so polkit
   could not ask for a password there. snap-store showed "Something went wrong", and snapd logged `polkit error: Authorization requires interaction`.
-  An XDG autostart entry (`/etc/xdg/autostart/snapd-polkit-agent.desktop`) runs at graphical login. It copies the display variables into the user dinit,
+  An XDG autostart entry (`/etc/xdg/autostart/snapd-polkit-agent.desktop`) runs at graphical login. It must not set
+  `X-GNOME-Autostart-Phase`: gnome-session 49+ silently skips such entries. It copies the display variables into the user dinit,
   which also lets `graphical.target` trigger under GNOME, and then starts the user service `snapd-polkit-agent`. That service runs polkit-gnome
   (or the KDE, MATE or LXQt agent) in turnstile's session.
 
